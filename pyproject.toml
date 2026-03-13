@@ -1,0 +1,177 @@
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[project]
+name = "mlx-server"
+version = "0.1.0"
+description = "A local mlx server"
+authors = [{ name = "Joe Ainsworth" }]
+license = { text = "MIT" }
+readme = "README.md"
+keywords = ["mlx", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.14"
+dependencies = [
+    "loguru>=0.7.3",
+    "typer>=0.20.0",
+    "rich>=14.2.0",
+    "mlx-lm>=0.31.1",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.14.13"]
+linting = ["ruff>=0.14.13", "mypy>=1.13.0", "pre-commit>=4.0.0"]
+
+[project.scripts]
+mlx-code-server = "mlx_server.cli:main"
+
+[tool.ruff]
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    ".direnv",
+    ".git",
+    ".git-rewrite",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+
+line-length = 88
+indent-width = 4
+
+
+[tool.ruff.format]
+# Black-style:
+quote-style = "double" # use double quotes for strings.
+indent-style = "space" # indent with spaces, rather than tabs.
+# respect magic trailing commas (lists ending with a comma won't be collapsed even if they fit on one line)
+skip-magic-trailing-comma = false
+line-ending = "auto"              # automatically detect the appropriate line ending.
+# Enable auto-formatting of code examples in docstrings. Markdown,
+# reStructuredText code/literal blocks and doctests are all supported.
+docstring-code-format = true
+# Set the line length limit used when formatting code snippets in
+# docstrings. This only has an effect when the `docstring-code-format` setting is
+# enabled.
+docstring-code-line-length = "dynamic"
+
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812", # missing trailing comma (can cause conflicts)
+    "D203",   # there should be a blank line before class
+    "D213",   # multi-line docstring should start with a summary
+    "EM101",  # no string literal in exception messages
+    "EM102",  # Exception must not use an f-string literal
+    "E501",   # line too long; if it's fine by the formatter, it should be fine for the linter
+    "G004",   # f-strings in log output
+    "PTH123", # use Path.open() instead of open()
+    "PGH003", # specific rule code when ignoring Pylance
+    "S301",   #use of pickle
+    "S603",   # subprocess calls
+    "T201",   # print statements
+    "TRY301", # raising exception in try block
+    "TRY003", # long exception messages
+    "S608",
+]
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = [
+    "ANN001",  # parameter types
+    "ANN201",  # no return type annotation
+    "D",       # docstring warnings
+    "PLR2004", # hardcoded values
+    "S101",    # asserts
+    "S108",    # insecure use of paths
+]
+"scripts/*.py" = [
+    "D100",   # missing docstring in public module
+    "INP001", # implicit namespace package (scripts aren't a package)
+]
+
+# MyPy configuration
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+# Ignore missing imports for external packages
+[[tool.mypy.overrides]]
+module = ["litellm.*", "pgvector.*", "mammoth.*", "langchain_text_splitters.*"]
+ignore_missing_imports = true
+
+# Pytest configuration
+[tool.pytest.ini_options]
+minversion = "9.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+filterwarnings = ["ignore::UserWarning", "ignore::DeprecationWarning"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+
+# Coverage configuration
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*", "*/test_*.py", "*/__pycache__/*", "*/venv/*", "*/.venv/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+show_missing = true
+skip_covered = false
+fail_under = 80
