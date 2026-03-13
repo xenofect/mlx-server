@@ -1,14 +1,14 @@
 # MLX Code Server
 
-A zero-fuss launcher for running **Qwen2.5 Coder 32B** (or any MLX model) as an OpenAI‑compatible API on your Mac.
-Perfect for powering local coding assistants, IDE plugins, or your own LLM‑powered apps.
+A launcher for running **Qwen2.5 Coder 32B** (or any MLX model) as an OpenAI‑compatible API on your Mac.
+Use it to power local coding assistants, IDE plugins, or your own LLM‑powered apps.
 
 ## Features
 
-- **One command to start** – `mlx-code-server` launches the server with sane defaults.
-- **OpenAI‑compatible endpoint** – works with any tool that speaks the OpenAI API.
-- **Isolated & global** – installed via `uv tool` so it never touches your system Python.
-- **Configurable** – easily change the model, port, or host by editing a few lines.
+- **One command to start** – `mlx-code-server` launches the server with defaults.
+- **OpenAI‑compatible endpoint**
+- **Isolated & global** – installed via `uv tool`
+- **Configurable** – change the model, port, or host by editing a few lines.
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ Perfect for powering local coding assistants, IDE plugins, or your own LLM‑pow
 
 ```bash
 # Clone this repo (or your fork)
-git clone https://github.com/yourname/mlx-code-server
+git clone https://github.com/xenofect/mlx-code-server
 cd mlx-code-server
 # Install globally in editable mode
 uv tool install --editable .
@@ -33,7 +33,7 @@ mlx-code-server
 
 The first time you run it, the model weights (Qwen2.5‑Coder‑32B‑Instruct‑4bit) will be downloaded automatically (about 5 GB). Subsequent starts are instant.
 
-Your server will be available at http://127.0.0.1:8080/v1 – try it with curl:
+Your server will be available at `http://127.0.0.1:8080/v1` – try it with curl:
 
 ```bash
 curl http://127.0.0.1:8080/v1/chat/completions \
